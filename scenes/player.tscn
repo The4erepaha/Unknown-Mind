@@ -6,12 +6,21 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_ygiu2"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_wofu5"]
+
 [node name="Player" type="CharacterBody2D" unique_id=2098105458]
 script = ExtResource("1_3vyb7")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245368911]
 shape = SubResource("RectangleShape2D_58wyi")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=243947413]
+[node name="Player_skin" type="Sprite2D" parent="." unique_id=243947413]
 scale = Vector2(20, 20)
 texture = SubResource("CanvasTexture_ygiu2")
+
+[node name="Aim" type="Node2D" parent="." unique_id=1347329026]
+
+[node name="Sword" type="Sprite2D" parent="Aim" unique_id=2001053112]
+position = Vector2(30.5, 0)
+scale = Vector2(61, 1.5)
+texture = SubResource("CanvasTexture_wofu5")
