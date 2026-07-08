@@ -8,6 +8,8 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_wofu5"]
 
+[sub_resource type="CanvasTexture" id="CanvasTexture_58wyi"]
+
 [node name="Player" type="CharacterBody2D" unique_id=2098105458]
 script = ExtResource("1_3vyb7")
 
@@ -24,3 +26,8 @@ texture = SubResource("CanvasTexture_ygiu2")
 position = Vector2(30.5, 0)
 scale = Vector2(61, 1.5)
 texture = SubResource("CanvasTexture_wofu5")
+
+[node name="Atack_sword" type="Sprite2D" parent="Aim" unique_id=950131308]
+position = Vector2(75.09898, 0.7710876)
+scale = Vector2(-106.793045, 24.457825)
+texture = SubResource("CanvasTexture_58wyi")
