@@ -3,9 +3,13 @@
 [ext_resource type="PackedScene" uid="uid://bfo4nm5pk0l8o" path="res://scenes/player.tscn" id="1_o5qli"]
 [ext_resource type="Script" uid="uid://befbwl1uqa0nt" path="res://scenes/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://gvypdmatrupp" path="res://scenes/hud.tscn" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cgdj1lis06tfi" path="res://scenes/enemy.tscn" id="4_jyhfs"]
 
 [node name="Main" type="Node2D" unique_id=222270443]
 script = ExtResource("1_sugp2")
+
+[node name="Enemy" parent="." unique_id=679970718 instance=ExtResource("4_jyhfs")]
+position = Vector2(226, 221)
 
 [node name="Player" parent="." unique_id=2098105458 instance=ExtResource("1_o5qli")]
 position = Vector2(552, 281)

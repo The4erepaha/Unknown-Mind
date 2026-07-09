@@ -20,8 +20,11 @@ var super_AC = 5.0   #AC - ability cooldown
 var ability_timer = 0.0
 var super_AT  = 0.0 # AT - ability timer
 
+@onready var hit_box = $Aim/Atack_sword/HitBox_sword
+
 func _ready() -> void:
 	$Aim/Atack_sword.visible = false
+	hit_box.hit_enemy.connect(player_damage)
 
 
 func _physics_process(delta: float) -> void:
@@ -51,11 +54,16 @@ func health_player():
 	pass
 
 #функция дамага игрока
-func damage_health_player():
-	hp -= 1
+func damage_health_player(enemy_damage):
+	hp -= enemy_damage
+	print("damage", enemy_damage)
 	if hp <= 0:
 		hp = 0
+		print("GG!")
 	emit_signal("hud_resources")
+
+
+
 
 # функция для авто атаки
 func atack_system(delta):
@@ -63,10 +71,12 @@ func atack_system(delta):
 	if atack_timer >= atack_cooldown:
 		$Aim/Atack_sword.visible = true
 		atack_timer = 0
+		hit_box.monitoring = true   # свойство Area2d, bool, когда false зона не отслеживает столкновения
 	if $Aim/Atack_sword.visible == true:
 		atack_visible += delta
 		if atack_visible >= atack_duration:
 			$Aim/Atack_sword.visible = false
+			hit_box.monitoring = false
 			atack_visible = 0
 
 #функция способностей Q/E
@@ -84,3 +94,11 @@ func ability(delta):
 		super_AT = 0
 		print("исп. способность 2")
 	emit_signal("hud_resources")
+
+#функция поподания по врагу
+func player_damage(enemy_hit):
+	enemy_hit.take_damage(damage)    
+
+
+func _on_hurt_box_body_entered(body: Node2D) -> void:
+	damage_health_player(body.enemy_damage)

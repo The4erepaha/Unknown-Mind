@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bfo4nm5pk0l8o"]
 
 [ext_resource type="Script" uid="uid://co523l63nkkjt" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://4merypieftwk" path="res://scripts/hit_box_sword.gd" id="2_g2els"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58wyi"]
 
@@ -9,6 +10,12 @@
 [sub_resource type="CanvasTexture" id="CanvasTexture_wofu5"]
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_58wyi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wofu5"]
+size = Vector2(1.0113014, 1.0630546)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ygiu2"]
+size = Vector2(22, 22)
 
 [node name="Player" type="CharacterBody2D" unique_id=2098105458]
 script = ExtResource("1_3vyb7")
@@ -31,3 +38,21 @@ texture = SubResource("CanvasTexture_wofu5")
 position = Vector2(75.09898, 0.7710876)
 scale = Vector2(-106.793045, 24.457825)
 texture = SubResource("CanvasTexture_58wyi")
+
+[node name="HitBox_sword" type="Area2D" parent="Aim/Atack_sword" unique_id=857750337]
+script = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aim/Atack_sword/HitBox_sword" unique_id=513861501]
+position = Vector2(0.00092686404, 0.009359474)
+scale = Vector2(1.000001, 1)
+shape = SubResource("RectangleShape2D_wofu5")
+
+[node name="Hurt_Box" type="Area2D" parent="." unique_id=1039985729]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=652386585]
+shape = SubResource("RectangleShape2D_ygiu2")
+
+[connection signal="body_entered" from="Aim/Atack_sword/HitBox_sword" to="Aim/Atack_sword/HitBox_sword" method="_on_body_entered"]
+[connection signal="body_entered" from="Hurt_Box" to="." method="_on_hurt_box_body_entered"]
