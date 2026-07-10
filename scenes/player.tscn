@@ -17,8 +17,9 @@ size = Vector2(1.0113014, 1.0630546)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ygiu2"]
 size = Vector2(22, 22)
 
-[node name="Player" type="CharacterBody2D" unique_id=2098105458]
+[node name="Player" type="CharacterBody2D" unique_id=2098105458 groups=["player"]]
 script = ExtResource("1_3vyb7")
+speed = 400
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245368911]
 shape = SubResource("RectangleShape2D_58wyi")
@@ -40,6 +41,7 @@ scale = Vector2(-106.793045, 24.457825)
 texture = SubResource("CanvasTexture_58wyi")
 
 [node name="HitBox_sword" type="Area2D" parent="Aim/Atack_sword" unique_id=857750337]
+collision_mask = 2
 script = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aim/Atack_sword/HitBox_sword" unique_id=513861501]
@@ -54,5 +56,7 @@ collision_mask = 2
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hurt_Box" unique_id=652386585]
 shape = SubResource("RectangleShape2D_ygiu2")
 
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1978069698]
+position_smoothing_enabled = true
+
 [connection signal="body_entered" from="Aim/Atack_sword/HitBox_sword" to="Aim/Atack_sword/HitBox_sword" method="_on_body_entered"]
-[connection signal="body_entered" from="Hurt_Box" to="." method="_on_hurt_box_body_entered"]

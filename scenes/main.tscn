@@ -1,17 +1,86 @@
 [gd_scene format=3 uid="uid://17gghtb60tpl"]
 
 [ext_resource type="PackedScene" uid="uid://bfo4nm5pk0l8o" path="res://scenes/player.tscn" id="1_o5qli"]
-[ext_resource type="Script" uid="uid://befbwl1uqa0nt" path="res://scenes/main.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://befbwl1uqa0nt" path="res://scripts/main.gd" id="1_sugp2"]
 [ext_resource type="PackedScene" uid="uid://gvypdmatrupp" path="res://scenes/hud.tscn" id="2_0wfyh"]
 [ext_resource type="PackedScene" uid="uid://cgdj1lis06tfi" path="res://scenes/enemy.tscn" id="4_jyhfs"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_jyhfs"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_xoj5y"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tefeu"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_o6xl0"]
+
+[sub_resource type="CanvasTexture" id="CanvasTexture_tbgi4"]
 
 [node name="Main" type="Node2D" unique_id=222270443]
 script = ExtResource("1_sugp2")
 
 [node name="Enemy" parent="." unique_id=679970718 instance=ExtResource("4_jyhfs")]
-position = Vector2(226, 221)
+position = Vector2(206, 207)
 
 [node name="Player" parent="." unique_id=2098105458 instance=ExtResource("1_o5qli")]
 position = Vector2(552, 281)
 
 [node name="HUD" parent="." unique_id=636867704 instance=ExtResource("2_0wfyh")]
+
+[node name="lvl_walls" type="Node2D" parent="." unique_id=1631567042]
+
+[node name="wall" type="StaticBody2D" parent="lvl_walls" unique_id=1127110903]
+scale = Vector2(60, 2)
+
+[node name="TextureRect" type="TextureRect" parent="lvl_walls/wall" unique_id=1511354687]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_jyhfs")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lvl_walls/wall" unique_id=1941630198]
+position = Vector2(20, 20)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_xoj5y")
+
+[node name="wall2" type="StaticBody2D" parent="lvl_walls" unique_id=1171638611]
+position = Vector2(2400, 0)
+rotation = 1.5707964
+scale = Vector2(60, 2)
+
+[node name="TextureRect" type="TextureRect" parent="lvl_walls/wall2" unique_id=450816866]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_tefeu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lvl_walls/wall2" unique_id=1974972520]
+position = Vector2(20, 20)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_xoj5y")
+
+[node name="wall3" type="StaticBody2D" parent="lvl_walls" unique_id=994065696]
+position = Vector2(0, 2322)
+scale = Vector2(60, 2)
+
+[node name="TextureRect" type="TextureRect" parent="lvl_walls/wall3" unique_id=1609553232]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_o6xl0")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lvl_walls/wall3" unique_id=1532524564]
+position = Vector2(20, 20)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_xoj5y")
+
+[node name="wall4" type="StaticBody2D" parent="lvl_walls" unique_id=818171028]
+position = Vector2(76, 2.0000005)
+rotation = 1.5707964
+scale = Vector2(60, 2)
+
+[node name="TextureRect" type="TextureRect" parent="lvl_walls/wall4" unique_id=1251579864]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("CanvasTexture_tbgi4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="lvl_walls/wall4" unique_id=1477435476]
+position = Vector2(20, 20)
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_xoj5y")

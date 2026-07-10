@@ -5,6 +5,14 @@ extends CharacterBody2D
 @export var speed_enemy = 300
 @export var enemy_damage = 5
 
+@onready var player = get_tree().get_first_node_in_group("player")
+
+func _ready() -> void:
+	print(player)
+
+func _physics_process(delta: float) -> void:
+	move_to_player()
+
 #функция получения урона от игрока
 func take_damage(amount):
 	hp_enemy -= amount
@@ -16,3 +24,9 @@ func take_damage(amount):
 #функция смерти врага
 func enemy_die():
 	queue_free()
+
+
+func move_to_player():
+	var direction = (player.position - position).normalized()
+	velocity = direction * speed_enemy
+	move_and_slide()

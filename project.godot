@@ -20,6 +20,10 @@ config/icon="uid://bam5tonmwva4t"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[global_group]
+
+player=""
+
 [input]
 
 move_left={

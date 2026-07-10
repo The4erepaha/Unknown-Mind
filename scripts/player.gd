@@ -2,11 +2,12 @@ extends CharacterBody2D
 
 # emit_signal для отображения перменных
 
-signal hud_resources()
+signal hud_resources()     # сигнал для обновления и показа состояния для hud
+signal player_died()
 
-@export var speed = 300
-@export var hp = 100
-@export var damage = 10
+@export var speed = 300   # скорость игрока
+@export var hp = 100      # здоровье игрока
+@export var damage = 10   # урон игрока
 
 # таймеры для системы атаки
 @export var atack_cooldown = 1.0    #колдаун атаки
@@ -15,12 +16,20 @@ var atack_duration = 0.5   # таймер задержки атаки
 var atack_visible = 0.0    #тайеме появления
 
 # таймеры для системы способностей
-var ability_cooldown = 5.0
+var ability_cooldown = 5.0    # cooldown способностей (5 секунд)
 var super_AC = 5.0   #AC - ability cooldown
-var ability_timer = 0.0
+var ability_timer = 0.0      # таймер способности 
 var super_AT  = 0.0 # AT - ability timer
 
+#таймеры для атаки врага
+var enemy_DT = 0.0  #DT- damage_timer
+var enemy_DI = 1.0  #DI - damage_interval
+
+
 @onready var hit_box = $Aim/Atack_sword/HitBox_sword
+@onready var hurt_box = $Hurt_Box
+
+
 
 func _ready() -> void:
 	$Aim/Atack_sword.visible = false
@@ -28,11 +37,11 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	get_input_move()
-	move_and_slide()
-	aim()
-	atack_system(delta)
-	ability(delta)
+	get_input_move()   # передвижение игрока
+	aim()              #функция аима меча игрока с помощью мышки
+	atack_system(delta)  # функция для авто атаки
+	contact_enemy_damage(delta)
+	ability(delta) #функция способностей Q/E
 
 # передвижение игрока
 func get_input_move():
@@ -42,6 +51,8 @@ func get_input_move():
 	
 	velocity.x = direction_x * speed
 	velocity.y = direction_y * speed
+	
+	move_and_slide()
 
 #функция аима меча игрока с помощью мышки
 func aim():
@@ -56,12 +67,12 @@ func health_player():
 #функция дамага игрока
 func damage_health_player(enemy_damage):
 	hp -= enemy_damage
-	print("damage", enemy_damage)
-	if hp <= 0:
+	if hp <= 0:  # смерть игрока
 		hp = 0
 		print("GG!")
+		emit_signal("player_died")
+	print("damage", enemy_damage)
 	emit_signal("hud_resources")
-
 
 
 
@@ -100,5 +111,15 @@ func player_damage(enemy_hit):
 	enemy_hit.take_damage(damage)    
 
 
-func _on_hurt_box_body_entered(body: Node2D) -> void:
-	damage_health_player(body.enemy_damage)
+
+#функция для получения урона от прикосновении врага
+func contact_enemy_damage(delta):
+	enemy_DT += delta
+	if enemy_DT >= enemy_DI:
+		enemy_DT = 0
+		# цикл for. get_overlapping_bodies() -
+		# вызов свтроенного метода узла Area2D
+		# означает - найди все тела которые касаются зоны hurt_box
+		# и сделай следующее (нанесение урона - enemy_damage)
+		for body in hurt_box.get_overlapping_bodies():  
+			damage_health_player(body.enemy_damage)

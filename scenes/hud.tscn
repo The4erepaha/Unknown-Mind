@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://gvypdmatrupp"]
 
+[ext_resource type="Script" uid="uid://iepxf0rpvd05" path="res://scripts/hud.gd" id="1_ahhtf"]
+
 [sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
 font_size = 24
 
@@ -9,11 +11,18 @@ font_color = Color(0, 1, 0, 1)
 [sub_resource type="LabelSettings" id="LabelSettings_58wyi"]
 font_color = Color(0, 1, 0, 1)
 
-[node name="HUD" type="Node2D" unique_id=636867704]
+[sub_resource type="LabelSettings" id="LabelSettings_xoj5y"]
+font_size = 100
+font_color = Color(0.5851577, 0.02495683, 1.4439226e-07, 1)
+outline_size = 13
+outline_color = Color(0.1882353, 0, 0, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=1585706365]
+script = ExtResource("1_ahhtf")
 
 [node name="Hp_bar" type="Label" parent="." unique_id=528257545]
 offset_right = 118.0
-offset_bottom = 23.0
+offset_bottom = 34.0
 text = "HP:"
 label_settings = SubResource("LabelSettings_wofu5")
 
@@ -62,3 +71,33 @@ text = "5"
 label_settings = SubResource("LabelSettings_58wyi")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Dead_screen" type="Panel" parent="." unique_id=2055502071]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Panel_text" type="Panel" parent="Dead_screen" unique_id=88960474]
+layout_mode = 0
+offset_top = 191.0
+offset_right = 1152.0
+offset_bottom = 448.0
+
+[node name="Label" type="Label" parent="Dead_screen" unique_id=2004760723]
+layout_mode = 0
+offset_top = 215.0
+offset_right = 1152.0
+offset_bottom = 417.0
+text = "YOU DIED"
+label_settings = SubResource("LabelSettings_xoj5y")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Restart_button" type="Button" parent="Dead_screen" unique_id=114769248]
+layout_mode = 0
+offset_left = 462.0
+offset_top = 467.0
+offset_right = 668.0
+offset_bottom = 528.0
+text = "RESTART"
+
+[connection signal="pressed" from="Dead_screen/Restart_button" to="." method="_on_restart_button_pressed"]

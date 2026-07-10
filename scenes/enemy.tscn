@@ -8,7 +8,7 @@ size = Vector2(132, 132)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=679970718]
 scale = Vector2(0.5, 0.5)
-collision_layer = 5
+collision_layer = 2
 script = ExtResource("1_md0e3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=818318783]
