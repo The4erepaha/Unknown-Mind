@@ -8,6 +8,12 @@ signal player_died()
 @export var speed = 300   # скорость игрока
 @export var hp = 100      # здоровье игрока
 @export var damage = 10   # урон игрока
+@export var abilityQ_damage = 20   #урон от способности Q
+
+# множители хараеткиристик
+var speed_multiplier = 1.0  # множитель скорости
+var damage_multiplier = 1.0 # множитель урона
+
 
 # таймеры для системы атаки
 @export var atack_cooldown = 1.0    #колдаун атаки
@@ -25,18 +31,32 @@ var super_AT  = 0.0 # AT - ability timer
 var enemy_DT = 0.0  #DT- damage_timer
 var enemy_DI = 1.0  #DI - damage_interval
 
+#тайемры для атаки способностей
+var ability_QT = 0.0  # QT- ability Q timer
+var ability_QD = 1.0 # QD - ability Q duration задержка видимости атаки
+
+var ability_ET = 0.0  # ET - ability E timer
+var ability_ED = 3.0  # ED - ability Duration задержка видимости атаки
+
+
+var is_dead = false   # состояние которое стопит все при смерти
+var is_buffed = false  # состояние баффа
+
 
 @onready var hit_box = $Aim/Atack_sword/HitBox_sword
 @onready var hurt_box = $Hurt_Box
-
+@onready var ability_Q = $Aim/Abilitiy_Q/Hit_ability
 
 
 func _ready() -> void:
 	$Aim/Atack_sword.visible = false
 	hit_box.hit_enemy.connect(player_damage)
+	$Aim/Abilitiy_Q.visible = false
 
 
 func _physics_process(delta: float) -> void:
+	if is_dead:
+		return
 	get_input_move()   # передвижение игрока
 	aim()              #функция аима меча игрока с помощью мышки
 	atack_system(delta)  # функция для авто атаки
@@ -49,8 +69,8 @@ func get_input_move():
 	var direction_x = Input.get_axis("move_left", "move_right")
 	var direction_y = Input.get_axis("move_up", "move_down")
 	
-	velocity.x = direction_x * speed
-	velocity.y = direction_y * speed
+	velocity.x = direction_x * speed * speed_multiplier
+	velocity.y = direction_y * speed * speed_multiplier
 	
 	move_and_slide()
 
@@ -67,14 +87,17 @@ func health_player():
 #функция дамага игрока
 func damage_health_player(enemy_damage):
 	hp -= enemy_damage
-	if hp <= 0:  # смерть игрока
+	if hp <= 0:
 		hp = 0
-		print("GG!")
-		emit_signal("player_died")
+		dead_player()
 	print("damage", enemy_damage)
 	emit_signal("hud_resources")
 
-
+# функция смерти
+func dead_player():
+	print("GG!")
+	emit_signal("player_died")
+	is_dead = true
 
 # функция для авто атаки
 func atack_system(delta):
@@ -100,15 +123,42 @@ func ability(delta):
 		super_AT = super_AC
 	if ability_timer >= ability_cooldown && Input.is_action_pressed("ability_1"):
 		ability_timer = 0
+		$Aim/Abilitiy_Q.visible = true
+		use_ability_Q()
 		print("исп. способность 1")
+	if $Aim/Abilitiy_Q.visible == true:
+		ability_QT += delta
+		if ability_QT >= ability_QD:
+			$Aim/Abilitiy_Q.visible = false
+			ability_QT = 0
 	if super_AT >= super_AC && Input.is_action_pressed("ability_2"):
 		super_AT = 0
+		damage_multiplier = 1.5    # бафф скорости 
+		speed_multiplier = 1.5     # бафф урона
+		is_buffed = true
 		print("исп. способность 2")
+	if is_buffed == true:
+		ability_ET += delta
+		if ability_ET >= ability_ED:
+			ability_ET = 0
+			damage_multiplier = 1.0
+			speed_multiplier = 1.0
+			is_buffed = false
 	emit_signal("hud_resources")
+
+
+#функция атаки способностей
+func use_ability_Q():
+	for body in ability_Q.get_overlapping_bodies():
+		body.take_damage(abilityQ_damage)
+
+
+
 
 #функция поподания по врагу
 func player_damage(enemy_hit):
-	enemy_hit.take_damage(damage)    
+	var buff_damage = damage * damage_multiplier
+	enemy_hit.take_damage(buff_damage)    
 
 
 

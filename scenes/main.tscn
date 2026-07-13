@@ -17,6 +17,8 @@
 
 [node name="Main" type="Node2D" unique_id=222270443]
 script = ExtResource("1_sugp2")
+enemy_scene = ExtResource("4_jyhfs")
+spawn_interval = 1.0
 
 [node name="Enemy" parent="." unique_id=679970718 instance=ExtResource("4_jyhfs")]
 position = Vector2(206, 207)
@@ -27,9 +29,11 @@ position = Vector2(552, 281)
 [node name="HUD" parent="." unique_id=636867704 instance=ExtResource("2_0wfyh")]
 
 [node name="lvl_walls" type="Node2D" parent="." unique_id=1631567042]
+position = Vector2(2273, 1106)
 
 [node name="wall" type="StaticBody2D" parent="lvl_walls" unique_id=1127110903]
-scale = Vector2(60, 2)
+position = Vector2(-2488, -1330)
+scale = Vector2(130, 2)
 
 [node name="TextureRect" type="TextureRect" parent="lvl_walls/wall" unique_id=1511354687]
 offset_right = 40.0
@@ -42,9 +46,9 @@ scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_xoj5y")
 
 [node name="wall2" type="StaticBody2D" parent="lvl_walls" unique_id=1171638611]
-position = Vector2(2400, 0)
+position = Vector2(2792, -1330)
 rotation = 1.5707964
-scale = Vector2(60, 2)
+scale = Vector2(130, 2)
 
 [node name="TextureRect" type="TextureRect" parent="lvl_walls/wall2" unique_id=450816866]
 offset_right = 40.0
@@ -57,8 +61,8 @@ scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_xoj5y")
 
 [node name="wall3" type="StaticBody2D" parent="lvl_walls" unique_id=994065696]
-position = Vector2(0, 2322)
-scale = Vector2(60, 2)
+position = Vector2(-2488.0002, 3790)
+scale = Vector2(130, 2)
 
 [node name="TextureRect" type="TextureRect" parent="lvl_walls/wall3" unique_id=1609553232]
 offset_right = 40.0
@@ -71,9 +75,9 @@ scale = Vector2(2, 2)
 shape = SubResource("RectangleShape2D_xoj5y")
 
 [node name="wall4" type="StaticBody2D" parent="lvl_walls" unique_id=818171028]
-position = Vector2(76, 2.0000005)
+position = Vector2(-2488, -1330)
 rotation = 1.5707964
-scale = Vector2(60, 2)
+scale = Vector2(130, 2)
 
 [node name="TextureRect" type="TextureRect" parent="lvl_walls/wall4" unique_id=1251579864]
 offset_right = 40.0

@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Unknown Mind"
-run/main_scene="uid://17gghtb60tpl"
+run/main_scene="uid://ckrqqvrxjeut5"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="uid://bam5tonmwva4t"
 
@@ -23,6 +23,7 @@ window/stretch/aspect="expand"
 [global_group]
 
 player=""
+enemies=""
 
 [input]
 

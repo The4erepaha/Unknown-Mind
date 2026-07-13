@@ -8,7 +8,7 @@ extends CharacterBody2D
 @onready var player = get_tree().get_first_node_in_group("player")
 
 func _ready() -> void:
-	print(player)
+	pass
 
 func _physics_process(delta: float) -> void:
 	move_to_player()

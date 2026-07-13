@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://ckrqqvrxjeut5"]
+
+[ext_resource type="Script" uid="uid://cgx0aidc7tj2v" path="res://scripts/menu.gd" id="1_yqeox"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
+font_size = 90
+
+[node name="Menu" type="Node2D" unique_id=629194859]
+script = ExtResource("1_yqeox")
+
+[node name="Panel" type="Panel" parent="." unique_id=1795137825]
+offset_right = 1152.0
+offset_bottom = 648.0
+
+[node name="Button" type="Button" parent="Panel" unique_id=1596618219]
+layout_mode = 0
+offset_left = 469.0
+offset_top = 385.0
+offset_right = 641.0
+offset_bottom = 446.0
+text = "start
+"
+
+[node name="Label" type="Label" parent="Panel" unique_id=926025182]
+layout_mode = 0
+offset_right = 1153.0
+offset_bottom = 355.0
+text = "Unknown Mind"
+label_settings = SubResource("LabelSettings_wofu5")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]

@@ -14,6 +14,17 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wofu5"]
 size = Vector2(1.0113014, 1.0630546)
 
+[sub_resource type="Gradient" id="Gradient_g25w6"]
+offsets = PackedFloat32Array(0.058411215, 0.7546729, 0.83411217, 0.932243)
+colors = PackedColorArray(0.6666668, 0, 0.10196081, 1, 0, 0, 0, 1, 1, 0, 0.15294118, 1, 0.11842108, 0, 0.018111452, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_swj7h"]
+gradient = SubResource("Gradient_g25w6")
+fill_to = Vector2(0.049488056, 0.61604095)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vqkqg"]
+radius = 32.280025
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ygiu2"]
 size = Vector2(22, 22)
 
@@ -48,6 +59,18 @@ script = ExtResource("2_g2els")
 position = Vector2(0.00092686404, 0.009359474)
 scale = Vector2(1.000001, 1)
 shape = SubResource("RectangleShape2D_wofu5")
+
+[node name="Abilitiy_Q" type="Sprite2D" parent="Aim" unique_id=1553441585]
+position = Vector2(0, -4.7683716e-07)
+scale = Vector2(4, 4)
+texture = SubResource("GradientTexture2D_swj7h")
+
+[node name="Hit_ability" type="Area2D" parent="Aim/Abilitiy_Q" unique_id=1714439340]
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Aim/Abilitiy_Q/Hit_ability" unique_id=562327719]
+position = Vector2(0, 1.5894573e-08)
+shape = SubResource("CircleShape2D_vqkqg")
 
 [node name="Hurt_Box" type="Area2D" parent="." unique_id=1039985729]
 collision_layer = 0
