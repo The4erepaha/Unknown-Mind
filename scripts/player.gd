@@ -68,7 +68,12 @@ func get_input_move():
 	#Input.get_axis(отрицательное, положительное), в зависимости что нажать вернет -1 или 1, или если ничего то 0
 	var direction_x = Input.get_axis("move_left", "move_right")
 	var direction_y = Input.get_axis("move_up", "move_down")
-	
+	if direction_x == -1:
+		$Player_skin.flip_h = true
+		$Sword.flip_h = true
+	elif direction_x == 1:
+		$Player_skin.flip_h = false
+		$Sword.flip_h = false
 	velocity.x = direction_x * speed * speed_multiplier
 	velocity.y = direction_y * speed * speed_multiplier
 	

@@ -29,4 +29,8 @@ func enemy_die():
 func move_to_player():
 	var direction = (player.position - position).normalized()
 	velocity = direction * speed_enemy
+	if direction.x <= 0:     # поворот спрайта врага к игроку  (0 т.к изменение не доходит до 1)
+		$Sprite2D.flip_h = true
+	else: $Sprite2D.flip_h = false
+	
 	move_and_slide()

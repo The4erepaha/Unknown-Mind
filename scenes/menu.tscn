@@ -1,33 +1,60 @@
 [gd_scene format=3 uid="uid://ckrqqvrxjeut5"]
 
 [ext_resource type="Script" uid="uid://cgx0aidc7tj2v" path="res://scripts/menu.gd" id="1_yqeox"]
+[ext_resource type="Texture2D" uid="uid://cbai3rnr1nvtr" path="res://sprites/fon_menu_1.png" id="2_vjb58"]
+[ext_resource type="Texture2D" uid="uid://dw5h2c1ievggk" path="res://sprites/logo_menu.png" id="3_con2f"]
+[ext_resource type="Texture2D" uid="uid://dlknaq2chshee" path="res://sprites/bg_buttons.png" id="3_mhnvy"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
-font_size = 90
-
-[node name="Menu" type="Node2D" unique_id=629194859]
+[node name="Menu" type="Control" unique_id=1982511343]
+layout_mode = 3
+anchors_preset = 0
 script = ExtResource("1_yqeox")
 
-[node name="Panel" type="Panel" parent="." unique_id=1795137825]
+[node name="Background" type="TextureRect" parent="." unique_id=1797124307]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 offset_right = 1152.0
 offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vjb58")
 
-[node name="Button" type="Button" parent="Panel" unique_id=1596618219]
+[node name="Background2" type="TextureRect" parent="." unique_id=983339610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1152.0
+offset_right = 2304.0
+offset_bottom = 648.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_vjb58")
+
+[node name="Bg_buttons" type="TextureRect" parent="." unique_id=1740779850]
 layout_mode = 0
-offset_left = 469.0
-offset_top = 385.0
-offset_right = 641.0
-offset_bottom = 446.0
-text = "start
+offset_left = 446.0
+offset_right = 576.0
+offset_bottom = 312.5
+scale = Vector2(2, 2)
+texture = ExtResource("3_mhnvy")
+
+[node name="Logo_UM" type="TextureRect" parent="Bg_buttons" unique_id=1240936264]
+layout_mode = 0
+offset_left = 0.5
+offset_right = 128.5
+offset_bottom = 128.0
+texture = ExtResource("3_con2f")
+
+[node name="Button" type="Button" parent="." unique_id=1596618219]
+layout_mode = 0
+offset_left = 487.0
+offset_top = 253.0
+offset_right = 669.0
+offset_bottom = 284.0
+text = "START
 "
 
-[node name="Label" type="Label" parent="Panel" unique_id=926025182]
-layout_mode = 0
-offset_right = 1153.0
-offset_bottom = 355.0
-text = "Unknown Mind"
-label_settings = SubResource("LabelSettings_wofu5")
-horizontal_alignment = 1
-vertical_alignment = 1
-
-[connection signal="pressed" from="Panel/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
