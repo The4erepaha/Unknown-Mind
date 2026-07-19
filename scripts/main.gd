@@ -11,7 +11,8 @@ var spawn_timer = 0.0   # таймер спавна врага
 
 #значения арены
 @onready var wall_tilemap = $wall
-var tile_size = 32
+var tile_size_x = 32
+var tile_size_y = 32
 var min_x
 var min_y 
 var max_x 
@@ -27,15 +28,18 @@ func _ready() -> void:
 	
 	#вычисления значений арены
 	var used_rect = wall_tilemap.get_used_rect()
-	min_x = used_rect.position.x * tile_size
-	min_y = used_rect.position.y * tile_size
-	max_x = (used_rect.position.x + used_rect.size.x) * tile_size
-	max_y = (used_rect.position.y + used_rect.size.y) * tile_size
-	print("min X=",min_x, "max X=",max_x, "min Y",min_y, "max Y=" ,max_y)
+	tile_size_x = tile_size_x * wall_tilemap.scale.x
+	tile_size_y = tile_size_y * wall_tilemap.scale.y
+	min_x = used_rect.position.x * tile_size_x
+	min_y = used_rect.position.y * tile_size_y
+	max_x = (used_rect.position.x + used_rect.size.x) * tile_size_x
+	max_y = (used_rect.position.y + used_rect.size.y) * tile_size_y
+
 
 
 func _physics_process(delta: float) -> void:
 	spawn_manager(delta)
+
 # функция проверяющая свободна ли позиция или нет
 func is_pos_free(pos):
 	var space_state = get_world_2d().direct_space_state
@@ -50,16 +54,21 @@ func is_pos_free(pos):
 
 # функция спавна врагов за пределами видимости игрока
 func spawn_enemy():
-	var spawn_distance = 900.0
-	
-	var random_angle = randf_range(0, TAU)   # TAU - встроенная константа годота равная 2-пи (полный круг в радианах)
-	var spawn_offset = Vector2(cos(random_angle), sin(random_angle)) * spawn_distance
-	var spawn_position = player.position + spawn_offset
-	var new_enemy = enemy_scene.instantiate()
-	spawn_position.x = clamp(spawn_position.x , min_x, max_x)  # задает радиус спавна (числа это коорды границы арены с отступом)
-	spawn_position.y = clamp(spawn_position.y , min_y, max_y)
-	new_enemy.position = spawn_position
-	add_child(new_enemy)
+	print("Player pos: ", player.position, " | Arena: X(", min_x, "-", max_x, ") Y(", min_y, "-", max_y, ")")
+	var viewport_size = get_viewport().get_visible_rect().size
+	var min_spawn_distance = viewport_size.length() / 2.0
+	for i in range(10):   # цикл который повторяется 10 раз (изет свободное место 10 раз)
+		var spawn_position = Vector2()
+		spawn_position.x = randf_range(min_x, max_x)
+		spawn_position.y = randf_range(min_y, max_y)
+		var distance = spawn_position.distance_to(player.position)
+		
+		if distance > min_spawn_distance && is_pos_free(spawn_position):
+			print(distance, spawn_position)
+			var new_enemy = enemy_scene.instantiate()
+			new_enemy.position = spawn_position
+			add_child(new_enemy)
+			return
 
 
 # таймер спавна врага + вызывает функцию процесса спавна врага
