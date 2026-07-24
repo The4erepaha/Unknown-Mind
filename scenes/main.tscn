@@ -135,7 +135,7 @@ tile_set = SubResource("TileSet_wofu5")
 
 [node name="Enemy" parent="." unique_id=679970718 instance=ExtResource("4_jyhfs")]
 y_sort_enabled = true
-position = Vector2(206, 207)
+position = Vector2(-205, 507)
 
 [node name="Player" parent="." unique_id=2098105458 instance=ExtResource("1_o5qli")]
 y_sort_enabled = true

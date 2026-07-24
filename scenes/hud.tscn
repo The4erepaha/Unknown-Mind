@@ -1,103 +1,171 @@
 [gd_scene format=3 uid="uid://gvypdmatrupp"]
 
 [ext_resource type="Script" uid="uid://iepxf0rpvd05" path="res://scripts/hud.gd" id="1_ahhtf"]
+[ext_resource type="Texture2D" uid="uid://dge1u7i06laph" path="res://sprites/UI/dead_ui/died_bg.png" id="2_oo0fn"]
+[ext_resource type="Texture2D" uid="uid://3hy8xf3pfxgp" path="res://sprites/UI/ui_hud/ability_icon.png" id="2_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://cjdyqdbju3pii" path="res://sprites/UI/ui_buttons/restart_button_normal.png" id="3_6fi6k"]
+[ext_resource type="Texture2D" uid="uid://w38d4jt55afr" path="res://sprites/UI/ui_hud/hp_bar_over.png" id="3_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://cbad8lcujhv2b" path="res://sprites/UI/ui_buttons/restart_button_hover.png" id="4_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://cxkw08kcgspwa" path="res://sprites/UI/ui_hud/hp_bar_bg.png" id="6_5pdws"]
+[ext_resource type="Texture2D" uid="uid://bf2733inj3m2n" path="res://sprites/UI/ui_hud/hp_bar_progress.png" id="7_hd3ao"]
+[ext_resource type="Texture2D" uid="uid://xsm5i7j712rs" path="res://sprites/UI/pause_menu_bg.png" id="9_0m4u7"]
+[ext_resource type="Texture2D" uid="uid://bn1ihhg4d6s0v" path="res://sprites/UI/ui_buttons/resume_button_normal.png" id="10_apjy4"]
+[ext_resource type="Texture2D" uid="uid://ypmooyctu510" path="res://sprites/UI/ui_buttons/resume_button_hover.png" id="11_5n1hp"]
+[ext_resource type="Texture2D" uid="uid://cur67db1742c1" path="res://sprites/UI/ui_buttons/menu_button_normal.png" id="12_5n1hp"]
+[ext_resource type="Texture2D" uid="uid://cg752fqykb10u" path="res://sprites/UI/ui_buttons/menu_button_hover.png" id="13_eld54"]
 
-[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
-font_size = 24
+[sub_resource type="LabelSettings" id="LabelSettings_j5m6e"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_ygiu2"]
-font_color = Color(0, 1, 0, 1)
+font_size = 30
+font_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o74i0"]
+font_size = 20
+font_color = Color(0, 0, 0, 1)
+outline_size = 2
+outline_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
 
 [sub_resource type="LabelSettings" id="LabelSettings_58wyi"]
-font_color = Color(0, 1, 0, 1)
-
-[sub_resource type="LabelSettings" id="LabelSettings_xoj5y"]
-font_size = 100
-font_color = Color(0.5851577, 0.02495683, 1.4439226e-07, 1)
-outline_size = 13
-outline_color = Color(0.1882353, 0, 0, 1)
+font_size = 30
+font_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
 
 [node name="HUD" type="CanvasLayer" unique_id=1585706365]
 script = ExtResource("1_ahhtf")
 
-[node name="Hp_bar" type="Label" parent="." unique_id=528257545]
-offset_right = 118.0
-offset_bottom = 34.0
-text = "HP:"
-label_settings = SubResource("LabelSettings_wofu5")
+[node name="Info_hud" type="Control" parent="." unique_id=462502]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Power" type="Panel" parent="." unique_id=1306048644]
-offset_left = 36.0
-offset_top = 563.0
-offset_right = 76.0
-offset_bottom = 603.0
+[node name="Hp_bar" type="TextureProgressBar" parent="Info_hud" unique_id=196801499]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.3359375
+anchor_top = 0.83950615
+anchor_right = 0.3359375
+anchor_bottom = 0.83950615
+offset_right = 126.0
+offset_bottom = 42.0
+scale = Vector2(3, 3)
+texture_under = ExtResource("6_5pdws")
+texture_over = ExtResource("3_hd3ao")
+texture_progress = ExtResource("7_hd3ao")
+metadata/_edit_use_anchors_ = true
 
-[node name="ui_buttQ" type="Label" parent="Power" unique_id=219394307]
+[node name="Power" type="TextureRect" parent="Info_hud" unique_id=560086917]
 layout_mode = 0
-offset_left = -6.0
-offset_top = 24.0
-offset_right = 34.0
-offset_bottom = 47.0
+offset_left = 33.0
+offset_top = 558.0
+offset_right = 97.0
+offset_bottom = 622.0
+texture = ExtResource("2_uo2fv")
+
+[node name="ui_buttQ" type="Label" parent="Info_hud/Power" unique_id=219394307]
+layout_mode = 0
+offset_left = -17.0
+offset_top = 42.0
+offset_right = 21.0
+offset_bottom = 70.0
 text = "Q"
+label_settings = SubResource("LabelSettings_j5m6e")
 
-[node name="Label" type="Label" parent="Power" unique_id=194761889]
+[node name="Label" type="Label" parent="Info_hud/Power" unique_id=194761889]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 12.0
+offset_top = 10.0
+offset_right = 52.0
+offset_bottom = 52.0
 text = "5"
 label_settings = SubResource("LabelSettings_ygiu2")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Power2" type="Panel" parent="." unique_id=434749394]
+[node name="Power2" type="TextureRect" parent="Info_hud" unique_id=2070661130]
+layout_mode = 0
 offset_left = 118.0
-offset_top = 563.0
-offset_right = 158.0
-offset_bottom = 603.0
+offset_top = 558.0
+offset_right = 182.0
+offset_bottom = 622.0
+texture = ExtResource("2_uo2fv")
 
-[node name="ui_buttE" type="Label" parent="Power2" unique_id=832244185]
+[node name="ui_buttE" type="Label" parent="Info_hud/Power2" unique_id=832244185]
 layout_mode = 0
-offset_left = -5.0
-offset_top = 25.0
-offset_right = 35.0
-offset_bottom = 48.0
+offset_left = -12.0
+offset_top = 44.0
+offset_right = 29.0
+offset_bottom = 72.0
 text = "E"
+label_settings = SubResource("LabelSettings_o74i0")
 
-[node name="Label" type="Label" parent="Power2" unique_id=1642759765]
+[node name="Label" type="Label" parent="Info_hud/Power2" unique_id=1642759765]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
+offset_left = 13.0
+offset_top = 11.0
+offset_right = 53.0
+offset_bottom = 53.0
 text = "5"
 label_settings = SubResource("LabelSettings_58wyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
-[node name="Dead_screen" type="Panel" parent="." unique_id=2055502071]
+[node name="Dead_screen" type="TextureRect" parent="." unique_id=487047172]
+visible = false
 offset_right = 1152.0
 offset_bottom = 648.0
+texture = ExtResource("2_oo0fn")
 
-[node name="Panel_text" type="Panel" parent="Dead_screen" unique_id=88960474]
+[node name="Restart_button" type="TextureButton" parent="Dead_screen" unique_id=1164898037]
 layout_mode = 0
-offset_top = 191.0
-offset_right = 1152.0
-offset_bottom = 448.0
+offset_left = 451.0
+offset_top = 342.0
+offset_right = 657.0
+offset_bottom = 403.0
+texture_normal = ExtResource("3_6fi6k")
+texture_hover = ExtResource("4_uo2fv")
 
-[node name="Label" type="Label" parent="Dead_screen" unique_id=2004760723]
-layout_mode = 0
-offset_top = 215.0
-offset_right = 1152.0
-offset_bottom = 417.0
-text = "YOU DIED"
-label_settings = SubResource("LabelSettings_xoj5y")
-horizontal_alignment = 1
-vertical_alignment = 1
+[node name="Pause_menu" type="TextureRect" parent="." unique_id=1702060982]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("9_0m4u7")
 
-[node name="Restart_button" type="Button" parent="Dead_screen" unique_id=114769248]
+[node name="Resume_button" type="TextureButton" parent="Pause_menu" unique_id=1861185272]
+process_mode = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -30.0
+offset_right = 100.0
+offset_bottom = 30.0
+grow_horizontal = 2
+grow_vertical = 2
+texture_normal = ExtResource("10_apjy4")
+texture_hover = ExtResource("11_5n1hp")
+
+[node name="Menu_button" type="TextureButton" parent="Pause_menu" unique_id=2006767036]
+process_mode = 2
 layout_mode = 0
-offset_left = 462.0
-offset_top = 467.0
-offset_right = 668.0
-offset_bottom = 528.0
-text = "RESTART"
+offset_left = 476.0
+offset_top = 403.0
+offset_right = 676.0
+offset_bottom = 463.0
+texture_normal = ExtResource("12_5n1hp")
+texture_hover = ExtResource("13_eld54")
 
 [connection signal="pressed" from="Dead_screen/Restart_button" to="." method="_on_restart_button_pressed"]
+[connection signal="pressed" from="Pause_menu/Resume_button" to="." method="_on_resume_button_pressed"]
+[connection signal="pressed" from="Pause_menu/Menu_button" to="." method="_on_menu_button_pressed"]

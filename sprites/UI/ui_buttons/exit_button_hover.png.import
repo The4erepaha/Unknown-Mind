@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cbai3rnr1nvtr"
-path="res://.godot/imported/fon_menu_1.png-1cac2f2c6a5a139fc81fb6ca3eed7aef.ctex"
+uid="uid://cng1atwym1w7u"
+path="res://.godot/imported/exit_button_hover.png-c6a8a6f8bdbdc08e8c9be27e89ff58c7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/fon_menu_1.png"
-dest_files=["res://.godot/imported/fon_menu_1.png-1cac2f2c6a5a139fc81fb6ca3eed7aef.ctex"]
+source_file="res://sprites/UI/ui_buttons/exit_button_hover.png"
+dest_files=["res://.godot/imported/exit_button_hover.png-c6a8a6f8bdbdc08e8c9be27e89ff58c7.ctex"]
 
 [params]
 

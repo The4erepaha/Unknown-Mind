@@ -4,14 +4,14 @@
 [ext_resource type="Script" uid="uid://4merypieftwk" path="res://scripts/hit_box_sword.gd" id="2_g2els"]
 [ext_resource type="Texture2D" uid="uid://binvfrsgu6603" path="res://sprites/Player/Player_0.png" id="2_qhqgy"]
 [ext_resource type="Texture2D" uid="uid://c7ky7k6eia1jr" path="res://sprites/weapons/sword_0.png" id="3_dqkch"]
-[ext_resource type="Texture2D" uid="uid://cm1dsmm2xqo3a" path="res://sprites/effects/effect_attack_0.png" id="4_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://csnkvw2p336e2" path="res://sprites/effects/effect_attack_1.png" id="4_tuyoq"]
 [ext_resource type="Texture2D" uid="uid://fox8ux5hnfsm" path="res://sprites/effects/spell_attack_0.png" id="6_tuyoq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58wyi"]
 size = Vector2(62, 119)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wofu5"]
-size = Vector2(62.35891, 34.594597)
+size = Vector2(38.19858, 129.72972)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vqkqg"]
 radius = 75.289856
@@ -41,20 +41,24 @@ texture = ExtResource("2_qhqgy")
 [node name="Aim" type="Node2D" parent="." unique_id=1347329026]
 
 [node name="Atack_sword" type="Sprite2D" parent="Aim" unique_id=950131308]
-position = Vector2(150.00002, -9.999996)
-scale = Vector2(3.65625, 1.15625)
-texture = ExtResource("4_qlg0r")
+z_index = 1
+position = Vector2(112.49999, -1.0000076)
+scale = Vector2(2.359375, 2.3124998)
+texture = ExtResource("4_tuyoq")
 
 [node name="HitBox_sword" type="Area2D" parent="Aim/Atack_sword" unique_id=857750337]
+position = Vector2(4.026493, -3.8918889)
+scale = Vector2(1.4966885, 0.50000006)
 collision_mask = 2
 script = ExtResource("2_g2els")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Aim/Atack_sword/HitBox_sword" unique_id=513861501]
-position = Vector2(1.0940132, -2.861023e-06)
+position = Vector2(-5.7895756, 7.783782)
 scale = Vector2(1.0000011, 1)
 shape = SubResource("RectangleShape2D_wofu5")
 
 [node name="Abilitiy_Q" type="Sprite2D" parent="Aim" unique_id=1553441585]
+visible = false
 position = Vector2(0, -4.7683716e-07)
 scale = Vector2(4, 4)
 texture = ExtResource("6_tuyoq")

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dlknaq2chshee"
-path="res://.godot/imported/bg_buttons.png-aa9e4622da5dda8e6f1bbcdf0e340cb7.ctex"
+uid="uid://cbad8lcujhv2b"
+path="res://.godot/imported/restart_button_hover.png-02f4aca44acb0119d260159e37978959.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://sprites/bg_buttons.png"
-dest_files=["res://.godot/imported/bg_buttons.png-aa9e4622da5dda8e6f1bbcdf0e340cb7.ctex"]
+source_file="res://sprites/UI/ui_buttons/restart_button_hover.png"
+dest_files=["res://.godot/imported/restart_button_hover.png-02f4aca44acb0119d260159e37978959.ctex"]
 
 [params]
 

@@ -23,8 +23,9 @@ var max_y
 func _ready() -> void:
 	player.hud_resources.connect(_update_hud)
 	player.player_died.connect(show_dead_screen)
-	$HUD/Hp_bar.text = "HP:" + str(player.hp)
+	$HUD/Info_hud/Hp_bar.value = player.hp
 	$HUD/Dead_screen.visible = false
+	$HUD/Pause_menu.visible = false
 	
 	#вычисления значений арены
 	var used_rect = wall_tilemap.get_used_rect()
@@ -79,9 +80,9 @@ func spawn_manager(delta):
 		spawn_enemy()
 
 func _update_hud():
-	$HUD/Hp_bar.text = "HP:" + str(player.hp)
-	$HUD/Power/Label.text = str(int(player.ability_timer))
-	$HUD/Power2/Label.text = str(int(player.super_AT))
+	$HUD/Info_hud/Hp_bar.value = player.hp
+	$HUD/Info_hud/Power/Label.text = str(int(player.ability_timer))
+	$HUD/Info_hud/Power2/Label.text = str(int(player.super_AT))
 
 
 func show_dead_screen():
