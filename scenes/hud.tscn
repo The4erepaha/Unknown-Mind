@@ -6,7 +6,9 @@
 [ext_resource type="Texture2D" uid="uid://cjdyqdbju3pii" path="res://sprites/UI/ui_buttons/restart_button_normal.png" id="3_6fi6k"]
 [ext_resource type="Texture2D" uid="uid://w38d4jt55afr" path="res://sprites/UI/ui_hud/hp_bar_over.png" id="3_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://cbad8lcujhv2b" path="res://sprites/UI/ui_buttons/restart_button_hover.png" id="4_uo2fv"]
+[ext_resource type="Texture2D" uid="uid://b63ky3vshxnfr" path="res://sprites/UI/ui_hud/xp_bar_bg.png" id="5_3swnk"]
 [ext_resource type="Texture2D" uid="uid://cxkw08kcgspwa" path="res://sprites/UI/ui_hud/hp_bar_bg.png" id="6_5pdws"]
+[ext_resource type="Texture2D" uid="uid://bs4ep5fegoefq" path="res://sprites/UI/ui_hud/xp_bar_progress.png" id="6_qkknv"]
 [ext_resource type="Texture2D" uid="uid://bf2733inj3m2n" path="res://sprites/UI/ui_hud/hp_bar_progress.png" id="7_hd3ao"]
 [ext_resource type="Texture2D" uid="uid://xsm5i7j712rs" path="res://sprites/UI/pause_menu_bg.png" id="9_0m4u7"]
 [ext_resource type="Texture2D" uid="uid://bn1ihhg4d6s0v" path="res://sprites/UI/ui_buttons/resume_button_normal.png" id="10_apjy4"]
@@ -34,6 +36,12 @@ outline_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
 font_size = 30
 font_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_xoj5y"]
+font_size = 30
+font_color = Color(0, 0, 0, 1)
+outline_size = 8
+outline_color = Color(0.5019608, 0.078431375, 0.078431375, 1)
+
 [node name="HUD" type="CanvasLayer" unique_id=1585706365]
 script = ExtResource("1_ahhtf")
 
@@ -59,6 +67,16 @@ texture_under = ExtResource("6_5pdws")
 texture_over = ExtResource("3_hd3ao")
 texture_progress = ExtResource("7_hd3ao")
 metadata/_edit_use_anchors_ = true
+
+[node name="Xp_bar" type="TextureProgressBar" parent="Info_hud" unique_id=656936197]
+layout_mode = 0
+offset_left = 387.00003
+offset_top = 547.0
+offset_right = 513.0
+offset_bottom = 589.0
+scale = Vector2(3, 3)
+texture_under = ExtResource("5_3swnk")
+texture_progress = ExtResource("6_qkknv")
 
 [node name="Power" type="TextureRect" parent="Info_hud" unique_id=560086917]
 layout_mode = 0
@@ -116,6 +134,18 @@ label_settings = SubResource("LabelSettings_58wyi")
 horizontal_alignment = 1
 vertical_alignment = 1
 
+[node name="World_timer" type="Label" parent="Info_hud" unique_id=559981681]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+text = "00:00"
+label_settings = SubResource("LabelSettings_xoj5y")
+
 [node name="Dead_screen" type="TextureRect" parent="." unique_id=487047172]
 visible = false
 offset_right = 1152.0
@@ -132,6 +162,7 @@ texture_normal = ExtResource("3_6fi6k")
 texture_hover = ExtResource("4_uo2fv")
 
 [node name="Pause_menu" type="TextureRect" parent="." unique_id=1702060982]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -147,10 +178,10 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -30.0
-offset_right = 100.0
-offset_bottom = 30.0
+offset_left = -91.0
+offset_top = -28.0
+offset_right = 109.0
+offset_bottom = 32.0
 grow_horizontal = 2
 grow_vertical = 2
 texture_normal = ExtResource("10_apjy4")

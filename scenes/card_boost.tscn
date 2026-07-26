@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bob11ymy1wkd3"]
+
+[ext_resource type="Script" uid="uid://daheflosqkmnx" path="res://scripts/card_boost.gd" id="1_6oojf"]
+[ext_resource type="Texture2D" uid="uid://bc7xdma3033i8" path="res://sprites/UI/ui_card/card_bg.png" id="2_8ppuq"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_wofu5"]
+font_color = Color(0.6509804, 0.105882354, 0.105882354, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_ygiu2"]
+line_spacing = 0.0
+font_size = 11
+font_color = Color(0.5019608, 0.078431375, 0.078431375, 1)
+
+[node name="CardUI" type="TextureButton" unique_id=23575563]
+process_mode = 2
+offset_right = 150.0
+offset_bottom = 300.0
+script = ExtResource("1_6oojf")
+
+[node name="Card_bg" type="TextureRect" parent="." unique_id=814524895]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(3, 3)
+texture = ExtResource("2_8ppuq")
+
+[node name="Icon_boost" type="TextureRect" parent="." unique_id=2079685852]
+layout_mode = 0
+offset_top = 90.0
+offset_right = 50.0
+offset_bottom = 140.0
+scale = Vector2(3, 3)
+
+[node name="Name_boost" type="Label" parent="." unique_id=966417586]
+layout_mode = 0
+offset_left = 22.0
+offset_top = 33.0
+offset_right = 127.0
+offset_bottom = 56.0
+label_settings = SubResource("LabelSettings_wofu5")
+
+[node name="Description_boost" type="Label" parent="." unique_id=1578628800]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 225.0
+offset_right = 138.0
+offset_bottom = 258.0
+text = "
+"
+label_settings = SubResource("LabelSettings_ygiu2")
+horizontal_alignment = 1

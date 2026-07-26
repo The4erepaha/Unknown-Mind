@@ -9,6 +9,8 @@ signal player_died()
 @export var hp = 100      # здоровье игрока
 @export var damage = 10   # урон игрока
 @export var abilityQ_damage = 20   #урон от способности Q
+@export var xp_lvl = 0   #опыт для уровня игрока
+@export var lvl_player = 0  # уровень игрока
 
 # множители хараеткиристик
 var speed_multiplier = 1.0  # множитель скорости
@@ -62,6 +64,7 @@ func _physics_process(delta: float) -> void:
 	atack_system(delta)  # функция для авто атаки
 	contact_enemy_damage(delta)
 	ability(delta) #функция способностей Q/E
+	lvl_up_player()
 
 # передвижение игрока
 func get_input_move():
@@ -95,12 +98,12 @@ func damage_health_player(enemy_damage):
 	if hp <= 0:
 		hp = 0
 		dead_player()
-	print("damage", enemy_damage)
+	#print("damage", enemy_damage)
 	emit_signal("hud_resources")
 
 # функция смерти
 func dead_player():
-	print("GG!")
+	#print("GG!")
 	emit_signal("player_died")
 	is_dead = true
 
@@ -130,7 +133,7 @@ func ability(delta):
 		ability_timer = 0
 		$Aim/Abilitiy_Q.visible = true
 		use_ability_Q()
-		print("исп. способность 1")
+		#print("исп. способность 1")
 	if $Aim/Abilitiy_Q.visible == true:
 		ability_QT += delta
 		if ability_QT >= ability_QD:
@@ -141,7 +144,7 @@ func ability(delta):
 		damage_multiplier = 1.5    # бафф скорости 
 		speed_multiplier = 1.5     # бафф урона
 		is_buffed = true
-		print("исп. способность 2")
+		#print("исп. способность 2")
 	if is_buffed == true:
 		ability_ET += delta
 		if ability_ET >= ability_ED:
@@ -166,7 +169,6 @@ func player_damage(enemy_hit):
 	enemy_hit.take_damage(buff_damage)    
 
 
-
 #функция для получения урона от прикосновении врага
 func contact_enemy_damage(delta):
 	enemy_DT += delta
@@ -178,3 +180,10 @@ func contact_enemy_damage(delta):
 		# и сделай следующее (нанесение урона - enemy_damage)
 		for body in hurt_box.get_overlapping_bodies():  
 			damage_health_player(body.enemy_damage)
+
+
+func lvl_up_player():
+	if xp_lvl >= 100:
+		lvl_player += 1
+		xp_lvl = 0
+		print("lvl up player!")

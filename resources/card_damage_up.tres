@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://dbpfx27sn7ocr"]
+
+[ext_resource type="Script" uid="uid://dj8g35a4avdwy" path="res://scripts/card_data.gd" id="1_g0knk"]
+[ext_resource type="Texture2D" uid="uid://bfr7j4qtcqdi" path="res://sprites/UI/ui_card/icon_damage_boost.png" id="1_jkq00"]
+
+[resource]
+script = ExtResource("1_g0knk")
+card_name = "Заточка клинка"
+description = "+5 к урону"
+stat_type = "damage"
+value = 5.0
+icon = ExtResource("1_jkq00")
+metadata/_custom_type_script = "uid://dj8g35a4avdwy"

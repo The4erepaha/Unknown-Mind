@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 
-@export var hp_enemy = 20
+@export var hp_enemy = 10
 @export var speed_enemy = 300
 @export var enemy_damage = 5
 
@@ -23,6 +23,7 @@ func take_damage(amount):
 
 #функция смерти врага
 func enemy_die():
+	player.xp_lvl += 10
 	queue_free()
 
 
