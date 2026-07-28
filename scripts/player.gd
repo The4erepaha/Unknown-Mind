@@ -12,6 +12,7 @@ signal player_lvl_up() #level up player signal for cards
 @export var abilityQ_damage = 20   #урон от способности Q
 @export var xp_lvl = 0   #опыт для уровня игрока
 @export var lvl_player = 0  # уровень игрока
+@export var max_hp = 100
 
 # множители хараеткиристик
 var speed_multiplier = 1.0  # множитель скорости
@@ -190,6 +191,7 @@ func lvl_up_player():
 	if xp_lvl >= 100:
 		lvl_player += 1
 		xp_lvl = 0
+		hp = max_hp
 		get_tree().paused = true
 		print("lvl up player!")
 		emit_signal("player_lvl_up")

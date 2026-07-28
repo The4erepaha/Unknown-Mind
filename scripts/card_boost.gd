@@ -22,7 +22,9 @@ func _on_pressed():
 		"speed":
 			player.speed += card_data.value
 		"hp": 
-			player.hp += card_data.value
+			player.max_hp += card_data.value
+			player.hp = player.max_hp
 	get_tree().paused = false
 	for child in get_parent().get_children():
 		child.queue_free()
+	get_parent().get_parent().visible = false

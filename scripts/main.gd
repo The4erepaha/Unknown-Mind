@@ -36,6 +36,7 @@ func _ready() -> void:
 	$HUD/Info_hud/Xp_bar.value = player.xp_lvl
 	$HUD/Dead_screen.visible = false
 	$HUD/Pause_menu.visible = false
+	$HUD/Bg_lvl.visible = false
 	
 	#вычисления значений арены
 	var used_rect = wall_tilemap.get_used_rect()
@@ -122,13 +123,22 @@ func _update_hud():
 	$HUD/Info_hud/Xp_bar.value = player.xp_lvl
 	$HUD/Info_hud/Power/Label.text = str(int(player.ability_timer))
 	$HUD/Info_hud/Power2/Label.text = str(int(player.super_AT))
+	Info_text_player()
 
 func show_dead_screen():
 	$HUD/Dead_screen.visible = true
 
 func show_cards():
+	var bg = $HUD/Bg_lvl
+	bg.visible = true
 	var random_cards = player.get_random_card()
 	for card_data in random_cards:
 		var card_instance = card_scene.instantiate()
-		$HUD/Lvl_up.add_child(card_instance)
+		$HUD/Bg_lvl/Lvl_up.add_child(card_instance)
 		card_instance.set_card(card_data)
+
+func Info_text_player():
+	$HUD/Bg_lvl/Damage_info.text = "Damage:" + str(int(player.damage))
+	$HUD/Bg_lvl/HpMax_info.text = "Max hp:" + str(int(player.max_hp))
+	$HUD/Bg_lvl/Speed_info.text = "Speed:" + str(int(player.speed))
+	$HUD/Bg_lvl/Lvl_info.text = "Lvl:" + str(int(player.lvl_player))

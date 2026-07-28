@@ -1,7 +1,7 @@
 extends CanvasLayer
 
 
-@onready var card_container = $Lvl_up
+@onready var card_container = $Bg_lvl/Lvl_up
 var card_case = preload("res://scenes/card_boost.tscn")
 
 func _ready() -> void:
