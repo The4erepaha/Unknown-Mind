@@ -147,7 +147,6 @@ text = "00:00"
 label_settings = SubResource("LabelSettings_xoj5y")
 
 [node name="Dead_screen" type="TextureRect" parent="." unique_id=487047172]
-visible = false
 offset_right = 1152.0
 offset_bottom = 648.0
 texture = ExtResource("2_oo0fn")
@@ -162,7 +161,6 @@ texture_normal = ExtResource("3_6fi6k")
 texture_hover = ExtResource("4_uo2fv")
 
 [node name="Pause_menu" type="TextureRect" parent="." unique_id=1702060982]
-visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -196,6 +194,19 @@ offset_right = 676.0
 offset_bottom = 463.0
 texture_normal = ExtResource("12_5n1hp")
 texture_hover = ExtResource("13_eld54")
+
+[node name="Lvl_up" type="HBoxContainer" parent="." unique_id=1905008665]
+process_mode = 2
+custom_minimum_size = Vector2(244, 401)
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -200.5
+offset_right = 244.0
+offset_bottom = 200.5
+grow_vertical = 2
+theme_override_constants/separation = 250
+alignment = 1
 
 [connection signal="pressed" from="Dead_screen/Restart_button" to="." method="_on_restart_button_pressed"]
 [connection signal="pressed" from="Pause_menu/Resume_button" to="." method="_on_resume_button_pressed"]

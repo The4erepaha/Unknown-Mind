@@ -4,7 +4,7 @@ extends Node2D
 @onready var player = $Player
 # PackedScene специальный тип который создает копию сцены как шаблон
 @export var enemy_scene: PackedScene  # @export дает возможность перетащить нужную сцену в инспектор
-
+@export var card_scene: PackedScene 
 @export var spawn_interval = 5.0   # интервал спавна врага
 var spawn_timer = 0.0   # таймер спавна врага
 @export var max_enemies = 30    # максимальное кол-во 
@@ -31,6 +31,7 @@ var run_world_timer = 0.0
 func _ready() -> void:
 	player.hud_resources.connect(_update_hud)
 	player.player_died.connect(show_dead_screen)
+	player.player_lvl_up.connect(show_cards)
 	$HUD/Info_hud/Hp_bar.value = player.hp
 	$HUD/Info_hud/Xp_bar.value = player.xp_lvl
 	$HUD/Dead_screen.visible = false
@@ -122,8 +123,12 @@ func _update_hud():
 	$HUD/Info_hud/Power/Label.text = str(int(player.ability_timer))
 	$HUD/Info_hud/Power2/Label.text = str(int(player.super_AT))
 
-
-
-
 func show_dead_screen():
 	$HUD/Dead_screen.visible = true
+
+func show_cards():
+	var random_cards = player.get_random_card()
+	for card_data in random_cards:
+		var card_instance = card_scene.instantiate()
+		$HUD/Lvl_up.add_child(card_instance)
+		card_instance.set_card(card_data)

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CardData" format=3 uid="uid://db5avjttcy3js"]
+
+[ext_resource type="Texture2D" uid="uid://by0fwehtinna" path="res://sprites/UI/ui_card/icon_spedd_boost.png" id="1_fmhoi"]
+[ext_resource type="Script" uid="uid://dj8g35a4avdwy" path="res://scripts/card_data.gd" id="1_is7ls"]
+
+[resource]
+script = ExtResource("1_is7ls")
+card_name = "Ускорение"
+description = "Увеличивает скорость + 50"
+stat_type = "speed"
+value = 50.0
+icon = ExtResource("1_fmhoi")
+metadata/_custom_type_script = "uid://dj8g35a4avdwy"

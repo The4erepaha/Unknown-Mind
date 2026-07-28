@@ -4,6 +4,7 @@ extends CharacterBody2D
 
 signal hud_resources()     # сигнал для обновления и показа состояния для hud
 signal player_died()
+signal player_lvl_up() #level up player signal for cards
 
 @export var speed = 300   # скорость игрока
 @export var hp = 100      # здоровье игрока
@@ -49,6 +50,9 @@ var is_buffed = false  # состояние баффа
 @onready var hurt_box = $Hurt_Box
 @onready var ability_Q = $Aim/Abilitiy_Q/Hit_ability
 
+#массив карточек из Resources 
+@export var card_pool: Array[CardData] = []
+@export var card_scene: PackedScene
 
 func _ready() -> void:
 	$Aim/Atack_sword.visible = false
@@ -186,4 +190,12 @@ func lvl_up_player():
 	if xp_lvl >= 100:
 		lvl_player += 1
 		xp_lvl = 0
+		get_tree().paused = true
 		print("lvl up player!")
+		emit_signal("player_lvl_up")
+
+
+func get_random_card():
+	var shuffled = card_pool.duplicate()
+	shuffled.shuffle()
+	return shuffled.slice(0,3)
