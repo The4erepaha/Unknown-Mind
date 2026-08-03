@@ -17,6 +17,7 @@ config/icon="uid://bam5tonmwva4t"
 
 [display]
 
+window/size/mode=3
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
@@ -70,6 +71,7 @@ escape_pause={
 2d_physics/layer_3="player_hitbox"
 2d_physics/layer_4="enemy_hitbox"
 2d_physics/layer_5="decor"
+2d_physics/layer_6="ally"
 
 [physics]
 

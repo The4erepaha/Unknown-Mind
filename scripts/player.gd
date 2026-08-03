@@ -26,8 +26,8 @@ var atack_duration = 0.5   # таймер задержки атаки
 var atack_visible = 0.0    #тайеме появления
 
 # таймеры для системы способностей
-var ability_cooldown = 5.0    # cooldown способностей (5 секунд)
-var super_AC = 5.0   #AC - ability cooldown
+var ability_cooldown = 5.0    # cooldown СПОСОБНОСТИ [Q]
+var super_AC = 30.0   #AC - ability cooldown КУЛДАУН СПОСОБНОСТИ [E]
 var ability_timer = 0.0      # таймер способности 
 var super_AT  = 0.0 # AT - ability timer
 
@@ -39,12 +39,10 @@ var enemy_DI = 1.0  #DI - damage_interval
 var ability_QT = 0.0  # QT- ability Q timer
 var ability_QD = 1.0 # QD - ability Q duration задержка видимости атаки
 
-var ability_ET = 0.0  # ET - ability E timer
-var ability_ED = 3.0  # ED - ability Duration задержка видимости атаки
 
 
 var is_dead = false   # состояние которое стопит все при смерти
-var is_buffed = false  # состояние баффа
+
 
 
 @onready var hit_box = $Aim/Atack_sword/HitBox_sword
@@ -54,6 +52,8 @@ var is_buffed = false  # состояние баффа
 #массив карточек из Resources 
 @export var card_pool: Array[CardData] = []
 @export var card_scene: PackedScene
+
+@export var ally_scene: PackedScene 
 
 func _ready() -> void:
 	$Aim/Atack_sword.visible = false
@@ -146,17 +146,9 @@ func ability(delta):
 			ability_QT = 0
 	if super_AT >= super_AC && Input.is_action_pressed("ability_2"):
 		super_AT = 0
-		damage_multiplier = 1.5    # бафф скорости 
-		speed_multiplier = 1.5     # бафф урона
-		is_buffed = true
+		summon_ally_abilityE()
+		
 		#print("исп. способность 2")
-	if is_buffed == true:
-		ability_ET += delta
-		if ability_ET >= ability_ED:
-			ability_ET = 0
-			damage_multiplier = 1.0
-			speed_multiplier = 1.0
-			is_buffed = false
 	emit_signal("hud_resources")
 
 
@@ -165,7 +157,11 @@ func use_ability_Q():
 	for body in ability_Q.get_overlapping_bodies():
 		body.take_damage(abilityQ_damage)
 
-
+func summon_ally_abilityE():
+	for i in range(2):
+		var ally = ally_scene.instantiate()
+		ally.position = position + Vector2(randf_range(-50, 50), randf_range(-50, 50))
+		get_parent().add_child(ally)
 
 
 #функция поподания по врагу
@@ -193,7 +189,7 @@ func lvl_up_player():
 		xp_lvl = 0
 		hp = max_hp
 		get_tree().paused = true
-		print("lvl up player!")
+		#print("lvl up player!")
 		emit_signal("player_lvl_up")
 
 

@@ -10,13 +10,13 @@ extends CharacterBody2D
 func _ready() -> void:
 	pass
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	move_to_player()
 
 #функция получения урона от игрока
 func take_damage(amount):
 	hp_enemy -= amount
-	print("-hp enemy")
+	#print("-hp enemy")
 	if hp_enemy <= 0:
 		hp_enemy = 0
 		enemy_die()

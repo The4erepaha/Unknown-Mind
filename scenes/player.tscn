@@ -11,6 +11,7 @@
 [ext_resource type="Resource" uid="uid://dbpfx27sn7ocr" path="res://resources/card_damage_up.tres" id="5_jej6c"]
 [ext_resource type="PackedScene" uid="uid://bob11ymy1wkd3" path="res://scenes/card_boost.tscn" id="6_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://fox8ux5hnfsm" path="res://sprites/effects/spell_attack_0.png" id="6_tuyoq"]
+[ext_resource type="PackedScene" uid="uid://cocfvnumx0cl1" path="res://scenes/ally.tscn" id="7_3v2ag"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_58wyi"]
 size = Vector2(62, 119)
@@ -31,6 +32,7 @@ script = ExtResource("1_3vyb7")
 speed = 400
 card_pool = Array[ExtResource("2_y4r1p")]([ExtResource("3_d2wvv"), ExtResource("4_3v2ag"), ExtResource("5_jej6c")])
 card_scene = ExtResource("6_d2wvv")
+ally_scene = ExtResource("7_3v2ag")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1245368911]
 position = Vector2(0, -1.5)

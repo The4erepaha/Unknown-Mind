@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cocfvnumx0cl1"]
+
+[ext_resource type="Script" uid="uid://722pfx306ntg" path="res://scripts/ally.gd" id="1_ttqwp"]
+[ext_resource type="Texture2D" uid="uid://r6pgwsc4wnub" path="res://sprites/allies/ally_1.png" id="2_p4fys"]
+[ext_resource type="PackedScene" uid="uid://c41qss6t0swpj" path="res://scenes/ally_arrow.tscn" id="2_xx1w2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_58wyi"]
+size = Vector2(28.5, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wofu5"]
+size = Vector2(60, 60)
+
+[node name="Ally" type="CharacterBody2D" unique_id=1881903422]
+collision_layer = 48
+collision_mask = 33
+script = ExtResource("1_ttqwp")
+arrow_scene = ExtResource("2_xx1w2")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=789443533]
+scale = Vector2(2, 2)
+texture = ExtResource("2_p4fys")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1628474050]
+scale = Vector2(2, 2)
+shape = SubResource("RectangleShape2D_58wyi")
+
+[node name="HurtAlly" type="Area2D" parent="." unique_id=942343654]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtAlly" unique_id=923456442]
+shape = SubResource("RectangleShape2D_wofu5")

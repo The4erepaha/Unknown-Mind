@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wofu5"]
 size = Vector2(156, 188)
 
-[node name="Enemy" type="CharacterBody2D" unique_id=679970718]
+[node name="Enemy" type="CharacterBody2D" unique_id=679970718 groups=["enemies"]]
 scale = Vector2(0.5, 0.5)
 collision_layer = 2
 collision_mask = 3

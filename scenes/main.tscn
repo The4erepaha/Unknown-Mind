@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://cgdj1lis06tfi" path="res://scenes/enemy.tscn" id="4_jyhfs"]
 [ext_resource type="Texture2D" uid="uid://c8wli2nsfmesx" path="res://sprites/tilemap/tilemap_1_wall.png" id="4_tefeu"]
 [ext_resource type="Texture2D" uid="uid://c0l4tu2duxxxt" path="res://sprites/tilemap/tilemap_deocor_1.png" id="5_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://cocfvnumx0cl1" path="res://scenes/ally.tscn" id="9_85g3d"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tefeu"]
 resource_name = "Ground"
@@ -140,3 +141,6 @@ y_sort_enabled = true
 collision_layer = 1
 
 [node name="HUD" parent="." unique_id=636867704 instance=ExtResource("2_0wfyh")]
+
+[node name="Ally" parent="." unique_id=1881903422 instance=ExtResource("9_85g3d")]
+position = Vector2(-148, -92)

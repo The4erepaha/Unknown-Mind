@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c41qss6t0swpj"]
+
+[ext_resource type="Texture2D" uid="uid://b0x3n354fw58q" path="res://sprites/UI/arrow_direction.png" id="1_pxf6n"]
+
+[node name="AllyArrow" type="Node2D" unique_id=415558473]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=452593159]
+rotation = 1.5707964
+texture = ExtResource("1_pxf6n")

@@ -58,7 +58,7 @@ func _physics_process(delta: float) -> void:
 func timer_increase_difficulty():
 	if run_world_timer >= next_level_enemy:
 		next_level_enemy += next_level_interval
-		print("enemy lvl up!")
+		#print("enemy lvl up!")
 		_increase_difficulty() 
 
 
@@ -119,6 +119,7 @@ func spawn_manager(delta):
 		spawn_enemy()
 
 func _update_hud():
+	$HUD/Info_hud/Hp_bar.max_value = player.max_hp
 	$HUD/Info_hud/Hp_bar.value = player.hp
 	$HUD/Info_hud/Xp_bar.value = player.xp_lvl
 	$HUD/Info_hud/Power/Label.text = str(int(player.ability_timer))
